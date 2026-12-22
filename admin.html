@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Administration du portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#111;--soft:#5a5a5a;--line:#dcdcdc;--ac:#111;--t:#ededed;--g:#f6f6f6}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/210px minmax(380px,1fr) minmax(0,1.15fr)}
+h1,h2,p{margin:0}h1{font-size:19px;font-weight:500}h2{font-size:30px;font-weight:600;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #276ef1;outline-offset:2px}[hidden]{display:none!important}
+header{background:#000;color:#fff;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}header h1{margin-right:auto}header .btn,header button{background:#262626;border-radius:99px;min-height:40px}header .btn:hover,header button:hover{background:#444}
+button,.btn{white-space:nowrap;font:inherit;font-weight:500;color:inherit;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#e6e9e9;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{background:#d6dada}button.p{background:var(--ink);color:#fff}button.p:hover{background:#34393b}button:disabled{opacity:.5;cursor:default}
+nav{padding:14px 10px;border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:2px}nav button{justify-content:flex-start;background:none;flex:none}nav button:hover{background:var(--g)}nav button[aria-current]{background:var(--t);color:var(--ac)}
+main{overflow:auto;padding:24px 24px 60px}main>p{color:var(--soft);margin:6px 0 20px;max-width:60ch}
+aside{border-left:1px solid var(--line);background:var(--g);display:flex;flex-direction:column}aside div{display:flex;gap:8px;padding:10px;align-items:center}aside span{margin-right:auto;color:var(--soft);padding-left:6px}
+.fr{flex:1;overflow:auto;padding:0!important;display:block!important}iframe{border:0;background:#fff;display:block;width:100%;height:100%;margin:auto}.tel iframe{width:390px;max-width:100%;border-inline:1px solid var(--line)}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 20px;border-top:1px solid var(--line)}#etat{margin-right:auto;color:var(--soft)}#etat.on{color:#8a4b00;font-weight:500}
+.f{margin-bottom:16px}.f>b,label>b{display:block;font-weight:500;margin-bottom:5px}.f small{color:var(--soft);display:block;font-size:14px;margin:-2px 0 6px}
+input:not([type=color]):not([type=checkbox]):not([type=file]),textarea,select{font:inherit;width:100%;min-height:44px;padding:9px 12px;border:1px solid #a9b0b2;border-radius:8px;background:#fff;color:inherit}textarea{min-height:92px;resize:vertical;display:block}
+.bi{display:grid;gap:7px}.bi label{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center}.bi i{font-style:normal;font-size:14px;color:var(--soft)}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}summary{cursor:pointer;padding:12px 14px;font-weight:500;overflow-wrap:anywhere}details[open]>summary{background:var(--t);color:var(--ac);border-radius:8px 8px 0 0}.in{padding:16px 14px}
+.o{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.o button{min-height:40px;padding:0 13px}.sup{color:#a3231a}.add{background:var(--t);color:var(--ac)}.add:hover{background:#dedede}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:10px;align-items:start}.li>button{padding:0;font-size:20px}
+.img{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.img img{width:112px;height:84px;object-fit:contain;background:var(--g);border:1px solid var(--line);border-radius:8px}.img input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.img input:focus-visible+.btn{outline:3px solid var(--ac)}
+.co{display:flex;align-items:center;gap:12px;margin-bottom:10px}.co input{width:60px;height:44px;padding:2px;border:1px solid #a9b0b2;border-radius:8px;background:#fff}main>.msg{max-width:none;margin:0 0 20px}.pal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.pal i{width:18px;height:18px;border-radius:50%;border:1px solid #0003;margin-left:-8px}
+dialog{border:0;border-radius:12px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);color:inherit}dialog::backdrop{background:#0008}dialog h2{margin-bottom:10px}dialog p,dialog ol{margin:0 0 14px}dialog ol{padding-left:22px}dialog a:not(.btn){color:var(--ac)}dialog details{margin:14px 0}.msg{padding:12px 14px;border-radius:8px;background:var(--g)}.msg.ok{background:var(--t)}.msg.ko{background:#fbe6e3}
+.ch{display:flex;gap:10px;align-items:center;margin:0 0 16px}.ch input{width:22px;height:22px}#vu{display:none}
+@media(max-width:1080px){body{grid-template-columns:190px minmax(0,1fr)}aside{display:none;grid-row:2;grid-column:1/-1;border:0}.ap aside{display:flex}.ap nav,.ap main{display:none}#vu{display:inline-flex}}
+@media(max-width:700px){body{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}nav{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}aside{grid-row:2/4}main{padding:18px 16px 48px}header,footer{padding-inline:16px}#etat{flex:1 0 100%}header{gap:8px}header h1{font-size:17px}header .btn,header button{padding:0 12px}#tel{display:none}footer button{flex:1}}
+</style></head><body>
+<header><h1>Mon portfolio</h1><button id="vu">Aperçu</button><a class="btn" href="index.html" target="_blank" rel="noopener">Voir le site</a></header>
+<nav id="nav" aria-label="Parties du site"></nav><main id="form"></main>
+<aside><div><span>Aperçu en direct</span><button id="tel" aria-pressed="false">Vue téléphone</button></div><div class="fr"><iframe id="ap" src="index.html" title="Aperçu du site"></iframe></div></aside>
+<footer><span id="etat" role="status"></span><button id="annuler" hidden>Tout annuler</button><button id="fich">Télécharger</button><button class="p" id="pub">Publier</button></footer>
+<dialog id="dlg"></dialog>
+<script src="contenu.js"></script>
+<script>{
+const $=i=>document.getElementById(i),copie=x=>JSON.parse(JSON.stringify(x));
+if(!window.CONTENU){$('form').textContent='contenu.js ne se charge pas : il est absent, ou il y manque un guillemet ou une virgule.';throw Error('contenu.js')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch{return null}},set(k,v,garde=true){try{localStorage.removeItem(k);sessionStorage.removeItem(k);if(v!=null)(garde?localStorage:sessionStorage).setItem(k,v);return true}catch{return false}}};
+
+/* Écriture de contenu.js */
+const js=(v,n=1)=>{const p='  '.repeat(n),q='  '.repeat(n-1);
+ if(v===null||typeof v!='object')return JSON.stringify(v??'');
+ const a=Array.isArray(v),k=a?v.map(x=>js(x,n+1)):Object.entries(v).filter(x=>x[1]!==undefined).map(([c,x])=>(/^\w+$/.test(c)?c:JSON.stringify(c))+': '+js(x,n+1));
+ if(!k.length)return a?'[]':'{}';const l=(a?'[':'{ ')+k.join(', ')+(a?']':' }');
+ return n>2&&l.length<130&&!l.includes('\n')?l:(a?'[':'{')+'\n'+k.map(x=>p+x+',\n').join('')+q+(a?']':'}')};
+const fichier=c=>`/* Contenu du site.
+   Le plus simple : ouvre admin.html, l'interface pour tout modifier.
+   À la main : change ce qui est entre guillemets, et garde les virgules.
+   Un texte s'écrit ["en français", "in English"]. */
+window.CONTENU = ${js(c)};
+`;
+
+/* État */
+let base=copie(window.CONTENU),D=copie(base),images={},onglet='accueil',minut;
+const ouverts=new WeakSet(),change=()=>fichier(D)!==fichier(base);
+const utiles=()=>{const s=JSON.stringify(D);return Object.keys(images).filter(n=>s.includes(JSON.stringify(n)))};
+const vue=()=>{const c=copie(D),f=o=>{for(const k in o)if(o[k]&&typeof o[k]=='object')f(o[k]);else if((k=='image'||k=='photo')&&images[o[k]])o[k]=images[o[k]]};f(c);return c};
+const cible=()=>location.protocol=='file:'?'*':location.origin;
+const apercu=m=>$('ap').contentWindow?.postMessage(m||{contenu:vue()},cible());
+const etat=()=>{const c=change();$('etat').textContent=c?'Modifications non publiées':'Tout est à jour';$('etat').className=c?'on':'';$('annuler').hidden=!c;$('pub').disabled=$('fich').disabled=!c};
+const maj=()=>{etat();clearTimeout(minut);minut=setTimeout(()=>{apercu();
+ if(change()){const b={base:fichier(base),D};mem.set('brouillon',JSON.stringify({...b,images:Object.fromEntries(utiles().map(n=>[n,images[n]]))}))||mem.set('brouillon',JSON.stringify({...b,images:{},perdus:utiles()}))}else mem.set('brouillon',null)},250)};
+$('ap').onload=()=>apercu();
+
+/* Formulaires */
+const el=(t,o={},...k)=>{const x=document.createElement(t);for(const a in o)a.startsWith('on')?x[a]=o[a]:a in x&&a!='list'?x[a]=o[a]:x.setAttribute(a,o[a]);x.append(...k.filter(y=>y!=null));return x};
+const deux=(v,ecrire,long)=>{const a=Array.isArray(v),s=[a?v[0]??'':v??'',a?v[1]??'':''];const ch=(i,l,ph)=>el('label',{},el('i',{textContent:l}),el(long?'textarea':'input',{value:s[i],placeholder:ph,'aria-label':l=='FR'?'Français':'Anglais',oninput(){s[i]=this.value;ecrire(s[1].trim()&&s[1]!==s[0]?[s[0],s[1]]:s[0]);maj()}}));
+ return el('div',{className:'bi'},ch(0,'FR',''),ch(1,'EN','Vide = même texte qu\'en français'))};
+const bloc=(nom,aide,...k)=>el('div',{className:'f'},el('b',{textContent:nom}),aide?el('small',{textContent:aide}):null,...k);
+const supprimer=f=>el('button',{className:'sup',textContent:'Supprimer',onclick(){if(this.dataset.ok)f();else{this.dataset.ok=1;this.textContent='Confirmer la suppression';setTimeout(()=>{delete this.dataset.ok;this.textContent='Supprimer'},3500)}}});
+const charger=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+ const n=(f.name.replace(/\.\w+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'image')+'-'+Date.now().toString(36)+'.jpg';images[n]=c.toDataURL('image/jpeg',.88);return n};
+const charge=f=>new Promise((ok,non)=>{const x=(f.name.match(/\.(pdf|docx?|pptx?|xlsx?|odt|ods|odp|zip|txt|jpe?g|png)$/i)||[])[0];
+ if(!x)return non(Error('Ce type de fichier n\'est pas accepté. Choisis de préférence un PDF.'));if(f.size>10485760)return non(Error('Ce fichier dépasse 10 Mo. Réduis-le puis réessaie.'));
+ const n=(f.name.slice(0,-x.length).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'document')+'-'+Date.now().toString(36)+x.toLowerCase(),r=new FileReader();r.onerror=()=>non(Error('Ce fichier ne s\'ouvre pas.'));r.onload=()=>{images[n]='data:application/octet-stream;base64,'+String(r.result).split(',')[1];ok(n)};r.readAsDataURL(f)});
+let num=0;const ICONES={robot:'Robot',puce:'Puce électronique',circuit:'Circuit',voiture:'Voiture',ecole:'École',navigateur:'Site web',avion:'Avion',code:'Code',chrono:'Chronomètre',langues:'Langues'};
+const champ=(o,[c,nom,type,aide,sous])=>{
+ if(type=='bi'||type=='long')return bloc(nom,aide,deux(o[c],v=>o[c]=v,type=='long'));
+ if(type=='img'){const id='i'+ ++num,m=el('small',{role:'alert'});return bloc(nom,aide,el('div',{className:'img'},o[c]?el('img',{src:images[o[c]]||o[c],alt:''}):null,
+  el('span',{},el('input',{type:'file',accept:'image/*',id,onchange:async function(){if(!this.files[0])return;try{o[c]=await charger(this.files[0]);maj();form()}catch{m.textContent='Cette image ne s\'ouvre pas. Essaie avec un JPG ou un PNG.'}}}),el('label',{className:'btn',htmlFor:id,textContent:o[c]?'Changer l\'image':'Choisir une image'})),
+  o[c]&&c!='photo'?el('button',{textContent:'Retirer',onclick(){o[c]='';maj();form()}}):null),m)}
+ if(type=='fic'){const id='i'+ ++num,m=el('small',{role:'alert'});return bloc(nom,aide,el('div',{className:'img'},o[c]?el('span',{textContent:o[c]+(images[o[c]]?' (en ligne après publication)':'')}):null,
+  el('span',{},el('input',{type:'file',accept:'.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.ods,.odp,.zip,.txt,.jpg,.jpeg,.png',id,onchange:async function(){const f=this.files[0];if(!f)return;try{o[c]=await charge(f);if('titre' in o&&!nomSaisi(o.titre))o.titre=f.name.replace(/\.\w+$/,'');maj();form()}catch(x){m.textContent=x.message}}}),el('label',{className:'btn',htmlFor:id,textContent:o[c]?'Changer le fichier':'Choisir un fichier'})),
+  o[c]?el('button',{textContent:'Retirer',onclick(){o[c]='';maj();form()}}):null),m)}
+ if(type=='oui')return el('label',{className:'ch'},el('input',{type:'checkbox',checked:!!o[c],onchange(){o[c]=this.checked;maj();form()}}),nom);
+ if(type=='icone')return bloc(nom,aide,el('select',{'aria-label':nom,onchange(){o[c]=this.value;maj()}},...Object.entries(ICONES).map(([k,v])=>el('option',{value:k,textContent:v,selected:k==(o[c]||'code')}))));
+ if(type=='textes'){const l=Array.isArray(o[c])?o[c]:[];return bloc(nom,aide,...l.map((v,i)=>el('div',{className:'li'},deux(v,x=>l[i]=x,sous),el('button',{textContent:'×','aria-label':'Retirer',onclick(){l.splice(i,1);maj();form()}}))),el('button',{className:'add',textContent:'Ajouter une ligne',onclick(){o[c]=l;l.push('');maj();form()}}))}
+ if(type=='liste')return bloc(nom,aide,liste(o,c,sous));
+ return bloc(nom,aide,el('input',{value:o[c]??'',type:type=='url'?'url':'text',placeholder:type=='url'?'https://':'','aria-label':nom,oninput(){o[c]=this.value.trim();maj()}}))};
+const nomSaisi=x=>[].concat(x||'').some(y=>y.trim()),nomDe=x=>[].concat(x.titre??x.nom??'')[0]||'Sans titre';
+const liste=(o,c,{champs,neuf,mot,haut})=>{const l=o[c]||(o[c]=[]),b=el('div'),bouge=(i,d)=>{const[x]=l.splice(i,1);l.splice(i+d,0,x);maj();form()};
+ const plus=el('button',{className:'add',textContent:'Ajouter '+mot,onclick(){const x=copie(neuf);ouverts.add(x);haut?l.unshift(x):l.push(x);maj();form()}});
+ if(haut){plus.style.marginBottom='16px';b.append(plus)}
+ l.forEach((x,i)=>{const s=el('summary',{textContent:nomDe(x)}),d=el('details',{open:ouverts.has(x),ontoggle(){this.open?ouverts.add(x):ouverts.delete(x)},oninput(){s.textContent=nomDe(x)}},s,el('div',{className:'in'},...champs.map(f=>champ(x,f)),
+  el('div',{className:'o'},i?el('button',{textContent:'Monter',onclick:()=>bouge(i,-1)}):null,i<l.length-1?el('button',{textContent:'Descendre',onclick:()=>bouge(i,1)}):null,supprimer(()=>{l.splice(i,1);maj();form()}))));b.append(d)});
+ if(!haut)b.append(plus);return b};
+const LI=['lien','Lien','url','Facultatif. Rend le nom cliquable.'];const SAV={mot:'un lien',neuf:{nom:'',lien:''},champs:[['nom','Nom','bi'],['lien','Adresse du lien','bi','Colle l\'adresse complète, avec https://']]};
+const TT={champs:[['titre','Titre','bi'],['texte','Texte','long']],neuf:{titre:'',texte:''},mot:'une ligne'};
+const PAR={champs:[['titre','Titre','bi'],['date','Date','bi'],['texte','Description','long'],LI],neuf:{date:'',titre:'',texte:''},haut:true};
+const PROJ={mot:'un projet',haut:true,neuf:{icone:'code',categorie:'',annee:String(new Date().getFullYear()),titre:'',role:'',resume:'',textes:[''],points:[],techno:'',image:'',lien:'',code:'',video:''},champs:[
+ ['titre','Titre','bi'],['categorie','Catégorie','bi','Les projets qui ont la même catégorie sont rangés ensemble.'],['icone','Icône','icone','Si tu mets une image, elle remplace l\'icône sur l\'accueil.'],['annee','Année','txt'],['role','Mon rôle ou le cadre','bi'],['resume','Phrase sur l\'accueil','long','Si c\'est vide, le premier paragraphe est utilisé.'],
+ ['textes','Paragraphes de la page du projet','textes','',true],['points','Liste de points','textes'],['techno','Technologies','bi'],['image','Image','img'],
+ ['lien','Lien du site','url','Affiche « Voir le site » sur l\'accueil et sur la page du projet.'],['video','Lien de la vidéo','url','Affiche le bouton « Voir la vidéo ».'],['code','Lien du code','url','Affiche le bouton « Voir le code ».'],
+ ['savoir','Pour en savoir plus','liste','Des liens affichés sur la page du projet.',SAV],['liste','Petits projets avec vidéo','liste','Comme Commerce, Mail et Network.',{mot:'un petit projet',neuf:{nom:'',texte:'',video:''},champs:[['nom','Nom','bi'],['texte','Description','bi'],['video','Lien de la vidéo','url']]}]]};
+const PAL={'Crayon noir':['#f3f3f1', '#111111', '#1c1c1c', '#000000', '#000000'],'Blanc pur':['#ffffff', '#111111', '#1c1c1c', '#000000', '#000000'],'Crayon bleu':['#f3f3f1', '#111111', '#1f4e9e', '#000000', '#000000'],'Crayon rouge':['#f3f3f1', '#111111', '#a8321f', '#000000', '#000000'],'Tout sombre':['#141414', '#f2f2f2', '#e6e6e6', '#000000', '#000000']};
+const CK=['fond','texte','accent','entete','pied'],CN=['Fond du site','Textes et boutons','Dessins au crayon','En-tête','Pied de page'];
+const ONG={
+ accueil:['Accueil','Ton nom, ta photo et ce que tu cherches.',()=>[bloc('Prénom','',el('input',{value:D.nom[0],'aria-label':'Prénom',oninput(){D.nom[0]=this.value;maj()}})),bloc('Nom','',el('input',{value:D.nom[1],'aria-label':'Nom',oninput(){D.nom[1]=this.value;maj()}})),champ(D,['photo','Photo','img','Choisis une photo en hauteur.']),champ(D,['phrase','Présentation','long']),champ(D,['infos','Recherche, école, poste actuel','liste','Pour passer de stage à alternance, ouvre « Recherche ». Tu peux aussi changer les titres, par exemple « École » en « Entreprise ».',{...TT,champs:[...TT.champs,LI]}])]],
+ projets:['Projets','Chaque projet a sa propre page. Le premier de la liste s\'affiche en premier.',()=>[liste(D,'projets',PROJ)]],
+ competences:['Compétences','',()=>[liste(D,'competences',{champs:[['icone','Icône','icone'],...TT.champs],neuf:{icone:'code',titre:'',texte:''},mot:'une compétence'})]],
+ experience:['Expérience','',()=>[liste(D,'experience',{...PAR,mot:'une expérience'})],'parcours'],
+ formation:['Formation','',()=>[liste(D,'formation',{...PAR,mot:'une formation'})],'parcours'],
+ realisations:['Réalisations','Des images avec un titre et un texte : une coupe, un robot terminé, un événement... Ajoute-les au fur et à mesure.',()=>{const r=D.realisations||(D.realisations={active:false,titre:['Réalisations','Achievements'],liste:[]}),vide=!r.liste?.length;return[champ(r,['active','Afficher cette partie sur le site','','oui'].filter((x,i)=>i!=2)),el('p',{className:'msg'+(r.active&&!vide?' ok':''),textContent:!r.active?'Cette partie est cachée. Tu peux la préparer tranquillement, puis cocher la case.':vide?'Elle est activée, mais elle apparaîtra seulement quand tu auras ajouté une réalisation.':'Cette partie est visible sur le site.'}),champ(r,['titre','Titre de la partie','bi']),liste(r,'liste',{mot:'une réalisation',haut:true,neuf:{image:'',titre:'',date:'',texte:'',lien:''},champs:[['image','Image','img'],['titre','Titre','bi'],['date','Date ou lieu','bi'],['texte','Description','long'],['lien','Lien','url','Facultatif. Affiche « En savoir plus ».']]})]}],
+ certificats:['Certificats','',()=>[liste(D,'certificats',{mot:'un certificat',haut:true,neuf:{titre:'',source:'',image:'',lien:''},champs:[['titre','Titre','bi'],['source','Organisme et année','bi'],['image','Image','img'],['lien','Lien de vérification','url']]})]],
+ documents:['Documents','Des fichiers que les visiteurs peuvent ouvrir : lettre de recommandation, rapport de projet, présentation... Pour ton CV, va plutôt dans « Liens et contact ».',()=>{const r=D.documents||(D.documents={active:true,titre:['Documents','Documents'],liste:[]});return[el('p',{className:'msg ko',textContent:'Attention : tout le monde pourra lire ces fichiers. N\'y mets jamais de carte d\'identité, titre de séjour, RIB, bulletin de notes ou document privé. Un fichier publié reste dans ton dépôt GitHub, même si tu le retires d\'ici.'}),champ(r,['active','Afficher cette partie sur le site','oui']),champ(r,['titre','Titre de la partie','bi']),liste(r,'liste',{mot:'un document',haut:true,neuf:{fichier:'',titre:'',texte:''},champs:[['fichier','Fichier','fic','PDF de préférence, 10 Mo maximum.'],['titre','Titre','bi'],['texte','Description','bi']]})]}],
+ autres:['Autres parties','Crée une nouvelle partie : associations, centres d\'intérêt, prix... Elle s\'affiche avant Contact.',()=>[liste(D,'autres',{mot:'une partie',neuf:{titre:'',lignes:[{titre:'',texte:''}]},champs:[['titre','Titre de la partie','bi'],['lignes','Lignes','liste','',TT]]})],'contact'],
+ contact:['Liens et contact','Si une case est vide, le bouton disparaît du site.',()=>[['email','Email'],['telephone','Téléphone'],['linkedin','LinkedIn'],['github','GitHub'],['github2','GitHub 2'],['youtube','YouTube'],['cv','Mon CV']].map(([k,n])=>champ(D.liens,[k,n,k=='cv'?'fic':/email|tele/.test(k)?'txt':'url',k=='cv'?'Affiche un bouton « Mon CV » en haut du site. Retire ton adresse postale du CV avant.':'']))],
+ savoir:['Liens automatiques','Écris un nom et son lien : ce nom devient cliquable dans les compétences, les technologies, les écoles et le cadre des projets.',()=>[liste(D,'savoir',{...SAV,haut:true})],'competences'],
+ couleurs:['Couleurs','Choisis une palette, ou change chaque couleur.',()=>{const c=D.couleurs||(D.couleurs={});return[el('div',{className:'pal'},...Object.entries(PAL).map(([n,p])=>el('button',{onclick(){CK.forEach((k,i)=>c[k]=p[i]);maj();form()}},...[3,2,0].map(i=>{const x=el('i');x.style.background=p[i];return x}),n))),...CK.map((k,i)=>el('label',{className:'co'},el('input',{type:'color',value:c[k]||PAL['Crayon noir'][i],oninput(){c[k]=this.value;maj()}}),CN[i]))]},'accueil']};
+const form=()=>{const o=ONG[onglet],y=$('form').scrollTop;$('form').replaceChildren(el('h2',{textContent:o[0]}),el('p',{textContent:o[1]}),...o[2]());$('form').scrollTop=y;
+ $('nav').replaceChildren(...Object.entries(ONG).map(([k,v])=>{const b=el('button',{textContent:v[0],onclick(){onglet=k;form();$('form').scrollTop=0;apercu({aller:v[3]||k})}});if(k==onglet)b.setAttribute('aria-current','true');return b}))};
+
+/* Fenêtres */
+const dlg=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>$('dlg').close())};
+$('fich').onclick=()=>{const f=[['contenu.js','data:text/javascript;charset=utf-8,'+encodeURIComponent(fichier(D))],...utiles().map(n=>[n,images[n]])];
+ dlg(`<h2>Télécharger</h2><p>Télécharge ${f.length>1?'chaque fichier':'ce fichier'}, puis dépose-le dans ton dépôt GitHub : <b>Add file</b>, <b>Upload files</b>, <b>Commit changes</b>. Le nouveau contenu.js remplace l'ancien.</p><p id="df" class="o"></p><button data-x>Fermer</button>`);
+ $('df').append(...f.map(([n,u])=>el('a',{className:'btn',href:u,download:n,textContent:n})))};
+$('annuler').onclick=()=>{dlg('<h2>Tout annuler ?</h2><p>Tes modifications non publiées seront effacées.</p><div class="o"><button class="p" id="oui">Tout effacer</button><button data-x>Garder</button></div>');$('oui').onclick=()=>{D=copie(base);images={};maj();form();$('dlg').close()}};
+
+/* Publication sur GitHub */
+const b64=t=>{let s='';for(const x of new TextEncoder().encode(t))s+=String.fromCharCode(x);return btoa(s)},texte=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const devine=()=>location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]+'/'+(location.pathname.split('/').slice(1,-1)[0]||location.hostname):'';
+const api=async(cle,ch,corps)=>{const r=await fetch('https://api.github.com/repos/'+ch,{method:corps?'PUT':'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cle},...(corps&&{body:JSON.stringify(corps)})});
+ if(r.status==404&&!corps)return null;if(!r.ok)throw Error({401:'La clé est refusée. Elle est peut-être expirée ou mal copiée.',403:'La clé n\'a pas le droit d\'écrire. Vérifie « Contents : Read and write ».',404:'Dépôt introuvable avec cette clé. Vérifie le nom, et que la clé donne accès à ce dépôt.',409:'Le dépôt vient de changer. Réessaie dans quelques secondes.'}[r.status]||'GitHub a répondu : erreur '+r.status+'.');return r.json()};
+const publier=async(depot,cle,force)=>{const dire=(t,c='')=>{const m=$('msg');m.hidden=false;m.className='msg '+c;m.textContent=t};$('go').disabled=true;
+ try{dire('Connexion à GitHub...');const inf=await api(cle,depot);if(!inf)throw Error('Dépôt introuvable. Vérifie le nom, et que la clé donne accès à ce dépôt.');
+  const br=encodeURIComponent(inf.default_branch),f=await api(cle,`${depot}/contents/contenu.js?ref=${br}`);
+  if(f&&!force){let R=null;try{const w={};new Function('window',texte(f.content))(w);R=w.CONTENU}catch{}
+   if(!R||fichier(R)!==fichier(base)){dire('Le contenu sur GitHub est différent de celui que tu as ouvert ici. C\'est normal si tu viens de publier : le site met une ou deux minutes à se mettre à jour.','ko');
+    if(R)$('msg').append(el('div',{className:'o'},el('button',{textContent:'Repartir de la version GitHub',onclick(){base=copie(R);D=copie(R);images={};maj();form();$('dlg').close()}}),el('button',{textContent:'Remplacer par ma version',onclick:()=>publier(depot,cle,true)})));
+    else $('msg').append(el('div',{className:'o'},el('button',{textContent:'Remplacer par ma version',onclick:()=>publier(depot,cle,true)})));return}}
+  const envoi=copie(D),txt=fichier(envoi);
+  for(const n of utiles()){dire('Envoi de '+n+'...');if(!await api(cle,`${depot}/contents/${n}?ref=${br}`))await api(cle,`${depot}/contents/${n}`,{message:'Ajout de '+n,content:images[n].split(',')[1],branch:inf.default_branch})}
+  dire('Envoi du contenu...');await api(cle,`${depot}/contents/contenu.js`,{message:'Mise à jour du contenu',content:b64(txt),branch:inf.default_branch,...(f&&{sha:f.sha})});
+  base=envoi;maj();dire('C\'est publié. Le site sera à jour dans une ou deux minutes.','ok');
+ }catch(x){dire(x instanceof TypeError?'Pas de connexion à GitHub. Vérifie ton accès à internet.':x.message,'ko')}finally{if($('go'))$('go').disabled=false}};
+$('pub').onclick=()=>{const cle=mem.get('cle')||'';dlg(`<h2>Publier</h2><p>Envoie tes modifications directement sur ton dépôt GitHub.</p>
+<div class="f"><label><b>Dépôt</b><input id="depot" placeholder="utilisateur/utilisateur.github.io" autocapitalize="off" spellcheck="false" value="${esc(mem.get('depot')||devine())}"></label></div>
+<div class="f"><label><b>Clé GitHub</b><input id="cle" type="password" autocomplete="off" placeholder="github_pat_..." value="${esc(cle)}"></label></div>
+<label class="ch"><input type="checkbox" id="garde"> Retenir la clé sur cet appareil</label>
+<details${cle?'':' open'}><summary>Créer ma clé (une seule fois)</summary><div class="in"><ol><li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page des clés GitHub</a>.</li><li>Donne-lui un nom et une date d'expiration.</li><li><b>Repository access</b> : choisis <b>Only select repositories</b>, puis ce dépôt.</li><li><b>Permissions</b> : ajoute <b>Contents</b>, en <b>Read and write</b>.</li><li>Clique sur <b>Generate token</b>, copie la clé et colle-la ici.</li></ol><p>Ne la partage avec personne. Elle reste dans ton navigateur et n'est envoyée qu'à GitHub.</p></div></details>
+<p id="msg" class="msg" role="status" hidden></p><div class="o"><button class="p" id="go">Publier maintenant</button><button data-x>Fermer</button></div>`);
+ let g=false;try{g=!!localStorage.getItem('cle')}catch{}$('garde').checked=g;
+ $('go').onclick=()=>{const d=$('depot').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/*$/,''),c=$('cle').value.trim(),m=$('msg');
+  if(!/^[\w-]+\/[\w.-]+$/.test(d)||!c){m.hidden=false;m.className='msg ko';m.textContent=c?'Écris le dépôt sous la forme utilisateur/depot.':'Colle ta clé GitHub.';return}
+  mem.set('depot',d);mem.set('cle',c,$('garde').checked);publier(d,c)}};
+
+$('tel').onclick=()=>{const o=document.querySelector('aside').classList.toggle('tel');$('tel').setAttribute('aria-pressed',o);$('tel').textContent=o?'Vue ordinateur':'Vue téléphone'};
+$('vu').onclick=()=>{const o=document.body.classList.toggle('ap');$('vu').textContent=o?'Modifier':'Aperçu'};
+addEventListener('beforeunload',e=>{if(change()&&!mem.get('brouillon'))e.preventDefault()});
+
+/* Démarrage : reprend un brouillon */
+{let b=null;try{b=JSON.parse(mem.get('brouillon'))}catch{}
+ const reprendre=()=>{D=b.D;images=b.images||{};let p=0;if(b.perdus?.length){const f=o=>{for(const k in o)if(o[k]&&typeof o[k]=='object')f(o[k]);else if(b.perdus.includes(o[k])){o[k]=k=='photo'?base.photo:'';p++}};f(D)}maj();form();if(p)dlg('<h2>Fichiers à choisir de nouveau</h2><p>Tes textes sont gardés, mais tes fichiers et images étaient trop lourds pour être conservés. Choisis-les de nouveau avant de publier.</p><button data-x>Compris</button>')};
+ if(b?.D){if(b.base===fichier(base))reprendre();else if(fichier(b.D)!==fichier(base)){dlg('<h2>Reprendre ton brouillon ?</h2><p>Tu as des modifications non publiées, mais le site a changé depuis.</p><div class="o"><button class="p" id="oui">Reprendre le brouillon</button><button id="non">Partir du site actuel</button></div>');$('oui').onclick=()=>{reprendre();$('dlg').close()};$('non').onclick=()=>{mem.set('brouillon',null);$('dlg').close()}}}}
+form();etat();
+}</script></body></html>
