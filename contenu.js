@@ -9,7 +9,7 @@ window.CONTENU = {
   },
   nom: [
     "Mahamadou",
-    "TOUR",
+    "TOURE",
   ],
   photo: "photo.jpg",
   phrase: [
