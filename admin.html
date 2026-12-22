@@ -48,10 +48,7 @@ const js=(v,n=1)=>{const p='  '.repeat(n),q='  '.repeat(n-1);
  const a=Array.isArray(v),k=a?v.map(x=>js(x,n+1)):Object.entries(v).filter(x=>x[1]!==undefined).map(([c,x])=>(/^\w+$/.test(c)?c:JSON.stringify(c))+': '+js(x,n+1));
  if(!k.length)return a?'[]':'{}';const l=(a?'[':'{ ')+k.join(', ')+(a?']':' }');
  return n>2&&l.length<130&&!l.includes('\n')?l:(a?'[':'{')+'\n'+k.map(x=>p+x+',\n').join('')+q+(a?']':'}')};
-const fichier=c=>`/* Contenu du site.
-   Le plus simple : ouvre admin.html, l'interface pour tout modifier.
-   À la main : change ce qui est entre guillemets, et garde les virgules.
-   Un texte s'écrit ["en français", "in English"]. */
+const fichier=c=>`/* Contenu du site : textes ["français", "anglais"], liens, images et couleurs. */
 window.CONTENU = ${js(c)};
 `;
 

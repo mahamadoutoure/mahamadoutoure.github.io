@@ -1,19 +1,7 @@
-/*
-   Contenu du site.
-   Le plus simple : ouvre admin.html, l'interface pour tout modifier.
-
-   Règles :
-   - Un texte s'écrit ["en français", "in English"].
-     S'il est identique dans les deux langues : "Python, Django".
-   - Un lien vide "" n'est pas affiché. Colle l'adresse entre les guillemets
-     et le bouton apparaît.
-   - Pour ajouter un projet, copie un bloc { ... }, et change les textes.
-   - Garde bien les guillemets et la virgule à la fin de chaque ligne.
-*/
+/* Contenu du site : textes ["français", "anglais"], liens, images et couleurs. */
 window.CONTENU = {
 
-  /* Couleurs du site : le reste (boutons, lignes) s'adapte tout seul.
-     D'autres idées sont dans le guide. */
+  /* Couleurs */
   couleurs: { fond: "#f3f3f1", texte: "#111111", accent: "#1c1c1c", entete: "#000000", pied: "#000000" },
 
   nom: ["Mahamadou", "TOURE"],
@@ -37,12 +25,7 @@ window.CONTENU = {
     { titre: ["En ce moment", "Currently"], texte: ["Chef de projet de 3e année à Polybot", "Third-year project lead at Polybot"] },
   ],
 
-  /* Pour chaque projet, tout est facultatif sauf le titre :
-     resume: ["...", "..."]   (la phrase affichée sur l'accueil ; sinon, le premier texte)
-     image: "mon-image.jpg"   (fichier à placer à côté de celui-ci)
-     lien: "https://..."      (bouton « Voir le site »)
-     code: "https://..."      (bouton « Voir le code »)
-     video: "https://..."     (bouton « Voir la vidéo »)            */
+  /* Projets */
   projets: [
     {
       categorie: ["Systèmes embarqués et robotique", "Embedded systems and robotics"],
@@ -147,7 +130,7 @@ window.CONTENU = {
       resume: ["Dont un site d'enchères, une messagerie et un réseau social, à voir en vidéo.", "Including an auction site, an email client and a social network, all on video."],
       role: "CS50, Harvard",
       textes: [["Trois de ces projets sont visibles en vidéo.", "Three of these projects can be seen on video."]],
-      /* Liste de petits projets avec une vidéo chacun */
+      /* Projets en vidéo */
       liste: [
         { nom: "Commerce", texte: ["Site d'enchères", "Auction site"], video: "https://www.youtube.com/watch?v=MGxdLoN9j7c" },
         { nom: "Mail", texte: ["Messagerie sur une page", "Single-page email client"], video: "https://www.youtube.com/watch?v=5ZVhKfGFGlQ" },
@@ -194,8 +177,7 @@ window.CONTENU = {
       texte: ["Génie électrique et électronique", "Electrical and electronics engineering"] },
   ],
 
-  /* Réalisations : des images avec un titre et un texte (concours, robots...).
-     active: false = cachée ; active: true = visible, dès qu'il y a au moins un élément. */
+  /* Réalisations, visibles si active vaut true */
   realisations: {
     active: false,
     titre: ["Réalisations", "Achievements"],
@@ -207,20 +189,18 @@ window.CONTENU = {
     { titre: "Introduction to Programming with Python", source: "Harvard, 2024", image: "cert-python.jpg", lien: "https://cs50.harvard.edu/certificates/95353e15-9965-4380-950d-a45197cb120d" },
   ],
 
-  /* Documents à consulter (PDF...). Visible dès qu'il y a au moins un fichier. */
+  /* Documents */
   documents: {
     active: true,
     titre: ["Documents", "Documents"],
     liste: [],
   },
 
-  /* Nouvelles parties du site (associations, loisirs, prix...). Voir le guide.
-     Tant que c'est vide, rien ne s'affiche. */
+  /* Autres parties */
   autres: [
   ],
 
-  /* Liens automatiques : dès qu'un de ces noms est écrit dans les compétences,
-     les technologies, l'école ou le cadre d'un projet, il devient cliquable. */
+  /* Noms cliquables dans les compétences, les technologies et les écoles */
   savoir: [
     { nom: "Polytech Grenoble", lien: "https://polytech.grenoble-inp.fr/fr/formations/informatique-et-electronique-des-systemes-embarques-1" },
     { nom: "Université de Bretagne Occidentale", lien: "https://formations.univ-brest.fr/fr/index/sciences-technologies-sante-STS/licence-XA/licence-mention-sciences-pour-l-ingenieur-INR8J8HF/parcours-electronique-signal-telecommunications-reseaux-INR8J8OL.html" },
